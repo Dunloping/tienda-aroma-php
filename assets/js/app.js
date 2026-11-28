@@ -6,7 +6,7 @@
 
   var csrf = $('meta[name="csrf-token"]').attr('content');
   var base = $('meta[name="base-url"]').attr('content') || '/';
-  var tasaBs = parseFloat($('meta[name="tasa-bs"]').attr('content')) || 52.50;
+  var tasaBs = parseFloat($('meta[name="tasa-bs"]').attr('content')) || 928.5454;
 
   // Todas las peticiones AJAX envían el token CSRF y esperan JSON
   $.ajaxSetup({

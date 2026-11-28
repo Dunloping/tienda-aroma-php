@@ -15,8 +15,9 @@ define('DB_PASS', getenv('DB_PASS') !== false ? (string) getenv('DB_PASS') : '')
 define('APP_NAME', 'Aroma & Código');
 define('APP_ESLOGAN', 'Café de especialidad, tostado en casa');
 
-// Tasa de cambio referencial (BsS por 1 USD)
-define('TASA_BS_USD', (float) (getenv('TASA_BS_USD') ?: 52.50));
+// Tasa oficial referencial BCV de respaldo (BsS por 1 USD)
+// Si hay conexión, includes/bcv.php consulta https://www.bcv.org.ve/ y la cachea 6 h.
+define('TASA_BS_USD_RESPALDO', 928.5454);
 
 // Reglas de envío (valores base en USD, mostrados en BsS + Ref. USD)
 define('ENVIO_COSTO', 4.00);

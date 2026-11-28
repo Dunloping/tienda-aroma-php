@@ -7,6 +7,11 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/bcv.php';
+
+if (!defined('TASA_BS_USD')) {
+    define('TASA_BS_USD', tasa_bcv()['tasa']);
+}
 
 if (session_status() === PHP_SESSION_NONE) {
     session_name('AROMASESSID');
