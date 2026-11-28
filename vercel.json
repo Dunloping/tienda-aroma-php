@@ -1,24 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "functions": {
-    "*.php": {
-      "runtime": "vercel-php@0.7.4"
-    },
-    "api/*.php": {
-      "runtime": "vercel-php@0.7.4"
-    },
-    "admin/*.php": {
-      "runtime": "vercel-php@0.7.4"
-    }
-  },
+  "version": 2,
+  "builds": [
+    { "src": "api/router.php", "use": "vercel-php@0.7.4" },
+    { "src": "assets/**", "use": "@vercel/static" }
+  ],
   "routes": [
-    {
-      "src": "/assets/(.*)",
-      "dest": "/assets/$1"
-    },
-    {
-      "src": "^/$",
-      "dest": "/index.php"
-    }
+    { "src": "/assets/(.*)", "dest": "/assets/$1" },
+    { "src": "^/$", "dest": "/api/router.php?__ruta=index.php" },
+    { "src": "^/(.+\\.php)$", "dest": "/api/router.php?__ruta=$1" }
   ]
 }
