@@ -14,6 +14,11 @@ if (!defined('TASA_BS_USD')) {
 }
 
 if (session_status() === PHP_SESSION_NONE) {
+    if (getenv('VERCEL')) {
+        require_once __DIR__ . '/sesion_cookie.php';
+        $secreto = getenv('SESSION_SECRET') ?: hash('sha256', DB_PASS . DB_USER . DB_NAME . 'aroma');
+        session_set_save_handler(new SesionCookieHandler($secreto), true);
+    }
     session_name('AROMASESSID');
     session_start([
         'cookie_httponly' => true,
@@ -73,16 +78,20 @@ function url(string $ruta = ''): string
     static $base = null;
 
     if ($base === null) {
-        $docRoot = realpath($_SERVER['DOCUMENT_ROOT'] ?? '') ?: '';
-        $appRoot = realpath(__DIR__ . '/..') ?: '';
-        $relativa = '';
+        if (getenv('VERCEL')) {
+            $base = '';
+        } else {
+            $docRoot = realpath($_SERVER['DOCUMENT_ROOT'] ?? '') ?: '';
+            $appRoot = realpath(__DIR__ . '/..') ?: '';
+            $relativa = '';
 
-        if ($docRoot !== '' && stripos($appRoot, $docRoot) === 0) {
-            $relativa = str_replace('\\', '/', substr($appRoot, strlen($docRoot)));
+            if ($docRoot !== '' && stripos($appRoot, $docRoot) === 0) {
+                $relativa = str_replace('\\', '/', substr($appRoot, strlen($docRoot)));
+            }
+
+            $segmentos = array_filter(explode('/', $relativa), 'strlen');
+            $base = $segmentos ? '/' . implode('/', array_map('rawurlencode', $segmentos)) : '';
         }
-
-        $segmentos = array_filter(explode('/', $relativa), 'strlen');
-        $base = $segmentos ? '/' . implode('/', array_map('rawurlencode', $segmentos)) : '';
     }
 
     return $base . '/' . ltrim($ruta, '/');
