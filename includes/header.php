@@ -16,6 +16,7 @@ $activo = fn (string $clave): string => $pagina === $clave ? ' class="activo"' :
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
   <meta name="base-url" content="<?= e(url()) ?>">
+  <meta name="tasa-bs" content="<?= e((string) TASA_BS_USD) ?>">
   <title><?= e($titulo) ?> | <?= e(APP_NAME) ?></title>
   <link rel="icon" href="<?= e(url('assets/img/logo.svg')) ?>" type="image/svg+xml">
   <link rel="stylesheet" href="<?= e(url('assets/css/aroma.css')) ?>">

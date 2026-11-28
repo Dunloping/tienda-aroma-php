@@ -62,7 +62,9 @@
 .producto-nombre { margin: var(--esp-1) 0 var(--esp-2); font-size: 1.1rem; }
 .producto-nombre a { color: var(--c-cafe); }
 .producto-pie { display: flex; align-items: center; justify-content: space-between; gap: var(--esp-2); margin-top: auto; padding-top: var(--esp-3); }
-.producto-pie .precio { font-size: 1.3rem; }
+.producto-pie .precio { display: block; font-size: 1.15rem; line-height: 1.15; }
+.precio-ref { display: block; font-size: 0.78rem; font-weight: 500; color: var(--c-mutado); }
+.precio-ref-inline { display: inline; margin-left: 0.35rem; }
 
 /* Catálogo */
 .catalogo { display: grid; grid-template-columns: 260px 1fr; gap: var(--esp-5); align-items: start; }

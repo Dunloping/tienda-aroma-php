@@ -33,7 +33,7 @@
             '<td><strong>' + Tienda.escapar(p.nombre) + '</strong><br>' +
               '<span class="texto-pequeno texto-mutado">' + Tienda.escapar(p.marca) + ' · ' + Tienda.escapar(p.presentacion) + '</span></td>' +
             '<td>' + Tienda.escapar(p.categoria) + '</td>' +
-            '<td class="precio">' + Tienda.dinero(p.precio) + '</td>' +
+            '<td>' + Tienda.precioHtml(p.precio) + '</td>' +
             '<td>' + p.stock + '</td>' +
             '<td>' + estado + '</td>' +
             '<td class="texto-derecha">' +
@@ -74,7 +74,7 @@
             '<td>' + Tienda.escapar(p.cliente) + '<br><span class="texto-pequeno texto-mutado">' + Tienda.escapar(p.email) + '</span></td>' +
             '<td>' + Tienda.escapar(p.destino) + '</td>' +
             '<td>' + Tienda.escapar(p.metodo_pago) + '</td>' +
-            '<td class="precio">' + Tienda.dinero(p.total) + '</td>' +
+            '<td>' + Tienda.precioHtml(p.total) + '</td>' +
             '<td><select class="control" data-estado-pedido="' + p.id + '">' + opciones + '</select></td>' +
           '</tr>'
         );
@@ -142,8 +142,35 @@
     });
   });
 
+  function validarProducto() {
+    var errores = {};
+    var nombre = $.trim($form.find('[name="nombre"]').val());
+    var precio = parseFloat($form.find('[name="precio"]').val());
+    var stock = parseInt($form.find('[name="stock"]').val(), 10);
+    var pres = $.trim($form.find('[name="presentacion"]').val());
+    var desc = $.trim($form.find('[name="descripcion"]').val());
+
+    if (nombre.length < 3) { errores.nombre = 'El nombre debe tener al menos 3 caracteres.'; }
+    if (isNaN(precio) || precio <= 0 || precio > 10000) { errores.precio = 'Precio referencial USD entre 0.01 y 10000.'; }
+    if (isNaN(stock) || stock < 0 || stock > 100000) { errores.stock = 'Stock entero entre 0 y 100000.'; }
+    if (pres.length < 2) { errores.presentacion = 'Indique la presentación (ej.: 250 g).'; }
+    if (desc.length < 10) { errores.descripcion = 'La descripción debe tener al menos 10 caracteres.'; }
+    return errores;
+  }
+
+  $form.on('input change', '.control', function () {
+    $(this).removeClass('invalido');
+    $form.find('[data-error="' + this.name + '"]').text('');
+  });
+
   $form.on('submit', function (evento) {
     evento.preventDefault();
+    var errores = validarProducto();
+    if (!$.isEmptyObject(errores)) {
+      Tienda.mostrarErrores($form, errores);
+      return;
+    }
+
     var $boton = $form.find('[type="submit"]');
     Tienda.limpiarErrores($form);
     Tienda.cargando($boton, true);

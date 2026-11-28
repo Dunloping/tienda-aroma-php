@@ -6,6 +6,7 @@
 
   var csrf = $('meta[name="csrf-token"]').attr('content');
   var base = $('meta[name="base-url"]').attr('content') || '/';
+  var tasaBs = parseFloat($('meta[name="tasa-bs"]').attr('content')) || 52.50;
 
   // Todas las peticiones AJAX envían el token CSRF y esperan JSON
   $.ajaxSetup({
@@ -45,8 +46,24 @@
       });
     },
 
-    dinero: function (monto) {
-      return '$' + formatoDinero.format(Number(monto) || 0);
+    tasa: tasaBs,
+
+    bs: function (montoUsd) {
+      return 'BsS ' + formatoDinero.format((Number(montoUsd) || 0) * tasaBs);
+    },
+
+    usd: function (montoUsd) {
+      return '$' + formatoDinero.format(Number(montoUsd) || 0);
+    },
+
+    dinero: function (montoUsd) {
+      return Tienda.bs(montoUsd);
+    },
+
+    precioHtml: function (montoUsd, enLinea) {
+      var cls = enLinea ? 'precio-ref precio-ref-inline' : 'precio-ref';
+      return '<span class="precio">' + Tienda.bs(montoUsd) + '</span>' +
+        '<span class="' + cls + '">Ref. ' + Tienda.usd(montoUsd) + '</span>';
     },
 
     escapar: function (texto) {

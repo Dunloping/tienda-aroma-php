@@ -20,7 +20,7 @@ $enlace = url('producto.php?slug=' . rawurlencode($p['slug']));
     <span class="producto-marca"><?= e($p['marca']) ?> · <?= e($p['presentacion']) ?></span>
     <h3 class="producto-nombre"><a href="<?= e($enlace) ?>"><?= e($p['nombre']) ?></a></h3>
     <div class="producto-pie">
-      <span class="precio"><?= dinero($p['precio']) ?></span>
+      <div><?= precio_con_ref($p['precio']) ?></div>
       <button class="btn btn-primario btn-sm" type="button" data-agregar="<?= (int) $p['id'] ?>"
               <?= $agotado ? 'disabled' : '' ?>>Agregar</button>
     </div>

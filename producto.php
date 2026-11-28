@@ -61,7 +61,7 @@ require __DIR__ . '/includes/header.php';
       <div>
         <span class="producto-marca"><?= e($producto['marca']) ?> · <?= e($producto['pais']) ?></span>
         <h1 class="mt-1"><?= e($producto['nombre']) ?></h1>
-        <p class="precio"><?= dinero($producto['precio']) ?></p>
+        <div class="mb-3"><?= precio_con_ref($producto['precio']) ?></div>
         <p class="texto-mutado"><?= nl2br(e($producto['descripcion'])) ?></p>
 
         <dl class="ficha">
@@ -94,7 +94,7 @@ require __DIR__ . '/includes/header.php';
               Agregar al carrito
             </button>
           </div>
-          <p class="ayuda mt-2">Envío gratis en compras desde <?= dinero(ENVIO_GRATIS_DESDE) ?>.</p>
+          <p class="ayuda mt-2">Envío gratis en compras desde <?= dinero(ENVIO_GRATIS_DESDE) ?> (Ref. <?= usd(ENVIO_GRATIS_DESDE) ?>).</p>
         <?php else: ?>
           <button class="btn btn-claro btn-lg" type="button" disabled>Sin existencias</button>
         <?php endif; ?>

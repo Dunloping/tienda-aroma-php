@@ -44,7 +44,7 @@
               '<td>' + p.articulos + ' art.</td>' +
               '<td>' + Tienda.escapar(p.metodo_pago) + '</td>' +
               '<td>' + badgeEstado(p.estado, p.estado_txt) + '</td>' +
-              '<td class="precio">' + Tienda.dinero(p.total) + '</td>' +
+              '<td>' + Tienda.precioHtml(p.total) + '</td>' +
               '<td class="texto-derecha">' +
                 '<button class="btn btn-claro btn-sm" type="button" data-ver="' + p.id + '">Ver</button> ' +
                 btnCancelar +
@@ -100,7 +100,7 @@
           '<div class="mt-3 texto-derecha">' +
             '<div class="texto-pequeno texto-mutado">Subtotal: ' + Tienda.dinero(p.subtotal) + '</div>' +
             '<div class="texto-pequeno texto-mutado">Envío: ' + (p.envio > 0 ? Tienda.dinero(p.envio) : 'Gratis') + '</div>' +
-            '<div class="precio" style="font-size:1.25rem">Total: ' + Tienda.dinero(p.total) + '</div>' +
+            '<div class="mt-1"><strong>Total:</strong> ' + Tienda.precioHtml(p.total, true) + '</div>' +
           '</div>' +
           notas
         );

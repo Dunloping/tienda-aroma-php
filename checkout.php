@@ -120,7 +120,10 @@ require __DIR__ . '/includes/header.php';
         <hr style="border:0;border-top:1px solid var(--c-borde)">
         <div class="resumen-fila"><span>Subtotal</span><span><?= dinero($resumen['subtotal']) ?></span></div>
         <div class="resumen-fila"><span>Envío</span><span><?= $resumen['envio'] > 0 ? dinero($resumen['envio']) : 'Gratis' ?></span></div>
-        <div class="resumen-fila resumen-total negrita"><span>Total</span><span class="precio"><?= dinero($resumen['total']) ?></span></div>
+        <div class="resumen-fila resumen-total negrita">
+          <span>Total</span>
+          <span class="texto-derecha"><?= precio_con_ref($resumen['total']) ?></span>
+        </div>
         <button class="btn btn-acento btn-bloque btn-lg mt-4" type="submit">Confirmar pedido</button>
         <a class="btn btn-texto btn-bloque mt-2" href="<?= e(url('carrito.php')) ?>">Modificar carrito</a>
       </aside>

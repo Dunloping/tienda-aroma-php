@@ -124,9 +124,18 @@ if ($accion === 'guardar_producto') {
     $stock       = filter_var($_POST['stock'] ?? '', FILTER_VALIDATE_INT);
     $presentacion = campo('presentacion', 60);
     $tueste      = (string) ($_POST['tueste'] ?? '');
-    $imagen      = basename(campo('imagen', 150) ?: 'bolsa-medio.svg');
+    $imagen      = basename(campo('imagen', 150) ?: 'bolsa-medio.jpg');
     $destacado   = isset($_POST['destacado']) && $_POST['destacado'] ? 1 : 0;
     $activo      = isset($_POST['activo']) ? ((int) (bool) $_POST['activo']) : 1;
+
+    $imagenesPermitidas = [
+        'bolsa-medio.jpg', 'bolsa-claro.jpg', 'bolsa-oscuro.jpg', 'capsulas.jpg',
+        'gotero.jpg', 'prensa.jpg', 'moka.jpg', 'molino.jpg',
+        'taza.jpg', 'balanza.jpg', 'filtros.jpg',
+    ];
+    if (!in_array($imagen, $imagenesPermitidas, true)) {
+        $imagen = 'bolsa-medio.jpg';
+    }
 
     $errores = [];
     if (mb_strlen($nombre) < 3) {
@@ -134,15 +143,33 @@ if ($accion === 'guardar_producto') {
     }
     if ($categoriaId <= 0) {
         $errores['categoria_id'] = 'Seleccione una categoría.';
+    } else {
+        $chkCat = db()->prepare('SELECT 1 FROM categorias WHERE id = ?');
+        $chkCat->execute([$categoriaId]);
+        if (!$chkCat->fetchColumn()) {
+            $errores['categoria_id'] = 'Categoría no válida.';
+        }
     }
     if ($marcaId <= 0) {
         $errores['marca_id'] = 'Seleccione una marca.';
+    } else {
+        $chkMarca = db()->prepare('SELECT 1 FROM marcas WHERE id = ?');
+        $chkMarca->execute([$marcaId]);
+        if (!$chkMarca->fetchColumn()) {
+            $errores['marca_id'] = 'Marca no válida.';
+        }
     }
-    if ($precio === false || $precio <= 0) {
-        $errores['precio'] = 'Ingrese un precio mayor a 0.';
+    if ($precio === false || $precio <= 0 || $precio > 10000) {
+        $errores['precio'] = 'Ingrese un precio entre 0.01 y 10000 USD.';
     }
-    if ($stock === false || $stock < 0) {
-        $errores['stock'] = 'El stock no puede ser negativo.';
+    if ($stock === false || $stock < 0 || $stock > 100000) {
+        $errores['stock'] = 'El stock debe estar entre 0 y 100000.';
+    }
+    if (mb_strlen($presentacion) < 2) {
+        $errores['presentacion'] = 'Indique la presentación (ej.: 250 g).';
+    }
+    if (mb_strlen($descripcion) < 10) {
+        $errores['descripcion'] = 'La descripción debe tener al menos 10 caracteres.';
     }
     if (!in_array($tueste, ['', 'claro', 'medio', 'oscuro'], true)) {
         $errores['tueste'] = 'Tueste no válido.';

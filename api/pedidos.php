@@ -181,14 +181,14 @@ if ($direccionId > 0) {
         'estado'        => campo('estado', 80),
         'codigo_postal' => campo('codigo_postal', 10),
     ];
-    if (mb_strlen($nuevaDireccion['direccion']) < 8) {
-        $errores['direccion'] = 'Indique la dirección completa.';
+    if (mb_strlen($nuevaDireccion['direccion']) < 8 || !preg_match('/\p{L}/u', $nuevaDireccion['direccion'])) {
+        $errores['direccion'] = 'Indique una dirección completa válida (mín. 8 caracteres).';
     }
-    if (mb_strlen($nuevaDireccion['ciudad']) < 2) {
-        $errores['ciudad'] = 'Indique la ciudad.';
+    if (mb_strlen($nuevaDireccion['ciudad']) < 2 || !preg_match('/\p{L}/u', $nuevaDireccion['ciudad'])) {
+        $errores['ciudad'] = 'Indique una ciudad válida.';
     }
-    if (mb_strlen($nuevaDireccion['estado']) < 2) {
-        $errores['estado'] = 'Indique el estado.';
+    if (mb_strlen($nuevaDireccion['estado']) < 2 || !preg_match('/\p{L}/u', $nuevaDireccion['estado'])) {
+        $errores['estado'] = 'Indique un estado válido.';
     }
     if ($nuevaDireccion['codigo_postal'] !== '' && !preg_match('/^\d{4,6}$/', $nuevaDireccion['codigo_postal'])) {
         $errores['codigo_postal'] = 'Código postal de 4 a 6 dígitos.';

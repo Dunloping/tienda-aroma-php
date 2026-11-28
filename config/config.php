@@ -15,7 +15,10 @@ define('DB_PASS', getenv('DB_PASS') !== false ? (string) getenv('DB_PASS') : '')
 define('APP_NAME', 'Aroma & Código');
 define('APP_ESLOGAN', 'Café de especialidad, tostado en casa');
 
-// Reglas de envío (en dólares)
+// Tasa de cambio referencial (BsS por 1 USD)
+define('TASA_BS_USD', (float) (getenv('TASA_BS_USD') ?: 52.50));
+
+// Reglas de envío (valores base en USD, mostrados en BsS + Ref. USD)
 define('ENVIO_COSTO', 4.00);
 define('ENVIO_GRATIS_DESDE', 35.00);
 

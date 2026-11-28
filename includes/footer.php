@@ -30,8 +30,9 @@ $scripts = $scripts ?? [];
         </ul>
       </div>
       <div>
-        <h4>Envíos</h4>
-        <p class="texto-pequeno">Envío gratis desde <?= dinero(ENVIO_GRATIS_DESDE) ?>. En compras menores, <?= dinero(ENVIO_COSTO) ?> a todo el país.</p>
+        <h4>Envíos y tasa</h4>
+        <p class="texto-pequeno mb-1">Envío gratis desde <?= dinero(ENVIO_GRATIS_DESDE) ?> (Ref. <?= usd(ENVIO_GRATIS_DESDE) ?>). En compras menores, <?= dinero(ENVIO_COSTO) ?>.</p>
+        <p class="texto-pequeno m-0">Tasa referencial: 1 USD = <?= bs(1) ?></p>
       </div>
     </div>
     <div class="contenedor pie-legal">

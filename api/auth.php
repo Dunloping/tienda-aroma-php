@@ -64,11 +64,11 @@ $password = (string) ($_POST['password'] ?? '');
 $password2 = (string) ($_POST['password2'] ?? '');
 
 $errores = [];
-if (mb_strlen($datos['nombre']) < 2) {
-    $errores['nombre'] = 'El nombre debe tener al menos 2 letras.';
+if (!preg_match('/^[\p{L}\s\'-]{2,60}$/u', $datos['nombre'])) {
+    $errores['nombre'] = 'El nombre debe tener al menos 2 letras y sin números.';
 }
-if (mb_strlen($datos['apellido']) < 2) {
-    $errores['apellido'] = 'El apellido debe tener al menos 2 letras.';
+if (!preg_match('/^[\p{L}\s\'-]{2,60}$/u', $datos['apellido'])) {
+    $errores['apellido'] = 'El apellido debe tener al menos 2 letras y sin números.';
 }
 if (!filter_var($datos['email'], FILTER_VALIDATE_EMAIL)) {
     $errores['email'] = 'Ingrese un correo válido.';

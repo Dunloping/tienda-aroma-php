@@ -24,7 +24,7 @@
             '" aria-label="Cantidad de ' + Tienda.escapar(item.nombre) + '">' +
           '<button type="button" data-paso="1" aria-label="Sumar">+</button>' +
         '</div>' +
-        '<div class="total-linea precio">' + Tienda.dinero(item.total) + '</div>' +
+        '<div class="total-linea">' + Tienda.precioHtml(item.total) + '</div>' +
       '</div>'
     );
   }
@@ -41,7 +41,7 @@
     $lineas.html($.map(carrito.lineas, linea).join(''));
     $('[data-resumen="subtotal"]').text(Tienda.dinero(carrito.subtotal));
     $('[data-resumen="envio"]').text(carrito.envio > 0 ? Tienda.dinero(carrito.envio) : 'Gratis');
-    $('[data-resumen="total"]').text(Tienda.dinero(carrito.total));
+    $('[data-resumen="total"]').html(Tienda.precioHtml(carrito.total));
 
     var aviso = carrito.faltante_envio_gratis > 0
       ? 'Agrega ' + Tienda.dinero(carrito.faltante_envio_gratis) + ' más para obtener envío gratis.'

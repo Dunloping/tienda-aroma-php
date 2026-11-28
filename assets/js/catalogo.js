@@ -29,7 +29,7 @@
           '<span class="producto-marca">' + Tienda.escapar(p.marca) + ' · ' + Tienda.escapar(p.presentacion) + '</span>' +
           '<h3 class="producto-nombre"><a href="' + p.url + '">' + Tienda.escapar(p.nombre) + '</a></h3>' +
           '<div class="producto-pie">' +
-            '<span class="precio">' + Tienda.dinero(p.precio) + '</span>' +
+            '<div>' + Tienda.precioHtml(p.precio) + '</div>' +
             '<button class="btn btn-primario btn-sm" type="button" data-agregar="' + p.id + '"' +
               (p.stock <= 0 ? ' disabled' : '') + '>Agregar</button>' +
           '</div>' +
@@ -109,6 +109,21 @@
 
   $form.on('input', 'input[type="number"]', function () {
     clearTimeout(temporizador);
+    var $min = $form.find('[name="precio_min"]');
+    var $max = $form.find('[name="precio_max"]');
+    var min = parseFloat($min.val());
+    var max = parseFloat($max.val());
+    var $err = $('#error-rango-precio');
+
+    if ((!isNaN(min) && min < 0) || (!isNaN(max) && max < 0)) {
+      $err.text('Los precios no pueden ser negativos.');
+      return;
+    }
+    if (!isNaN(min) && !isNaN(max) && min > max) {
+      $err.text('El mínimo no puede superar al máximo.');
+      return;
+    }
+    $err.text('');
     temporizador = setTimeout(function () { cargar(1); }, 450);
   });
 

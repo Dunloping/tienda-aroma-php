@@ -56,7 +56,7 @@ CREATE TABLE productos (
   stock        INT UNSIGNED  NOT NULL DEFAULT 0,
   presentacion VARCHAR(60)   NOT NULL DEFAULT '',
   tueste       ENUM('claro','medio','oscuro') NULL,
-  imagen       VARCHAR(150)  NOT NULL DEFAULT 'bolsa-medio.svg',
+  imagen       VARCHAR(150)  NOT NULL DEFAULT 'bolsa-medio.jpg',
   destacado    TINYINT(1)    NOT NULL DEFAULT 0,
   activo       TINYINT(1)    NOT NULL DEFAULT 1,
   creado_en    DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -152,22 +152,22 @@ INSERT INTO marcas (id, nombre, pais, descripcion) VALUES
 
 INSERT INTO productos
   (id, categoria_id, marca_id, nombre, slug, descripcion, precio, stock, presentacion, tueste, imagen, destacado) VALUES
-  (1,  1, 1, 'Blend de la Casa',           'blend-de-la-casa',        'Mezcla balanceada con notas a chocolate, panela y nuez. Ideal para espresso y cafetera moka.', 12.50, 40, '500 g', 'medio',  'bolsa-medio.svg',  1),
-  (2,  1, 2, 'Mérida Altura 1.800 m',      'merida-altura-1800',      'Lavado de altura con acidez brillante, notas a mandarina y caramelo.',                         15.90, 25, '340 g', 'claro',  'bolsa-claro.svg',  1),
-  (3,  1, 4, 'Yirgacheffe Natural',        'yirgacheffe-natural',     'Proceso natural con aromas florales, arándanos y té negro.',                                   19.75, 12, '250 g', 'claro',  'bolsa-claro.svg',  1),
-  (4,  1, 3, 'Ávila Tostado Oscuro',       'avila-tostado-oscuro',    'Cuerpo intenso y amargor suave con notas a cacao y especias.',                                 11.90, 30, '500 g', 'oscuro', 'bolsa-oscuro.svg', 0),
-  (5,  2, 1, 'Molido para Greca',          'molido-para-greca',       'Molienda fina pensada para cafetera italiana. Aroma de café de abuela.',                        9.50, 50, '250 g', 'oscuro', 'bolsa-oscuro.svg', 1),
-  (6,  2, 2, 'Molido Filtro Andino',       'molido-filtro-andino',    'Molienda media para goteo y V60; taza limpia y dulce.',                                         10.75, 35, '250 g', 'medio',  'bolsa-medio.svg',  0),
-  (7,  2, 3, 'Molido Prensa Francesa',     'molido-prensa-francesa',  'Molienda gruesa para prensa y cold brew, con cuerpo sedoso.',                                   10.25, 20, '250 g', 'medio',  'bolsa-medio.svg',  0),
-  (8,  3, 1, 'Cápsulas Intenso x10',       'capsulas-intenso-x10',    'Diez cápsulas compostables compatibles con Nespresso®. Intensidad 10.',                          6.90, 60, '10 und', 'oscuro', 'capsulas.svg',     0),
-  (9,  3, 2, 'Cápsulas Lungo Andino x10',  'capsulas-lungo-andino',   'Diez cápsulas de tueste medio para un lungo suave y aromático.',                                 6.90, 45, '10 und', 'medio',  'capsulas.svg',     0),
-  (10, 4, 5, 'Gotero V60 Cerámica',        'gotero-v60-ceramica',     'Gotero cónico de cerámica para 1–4 tazas. Retiene mejor la temperatura.',                       24.00, 15, '1 und',  NULL,     'gotero.svg',       1),
-  (11, 4, 5, 'Prensa Francesa 600 ml',     'prensa-francesa-600',     'Vidrio borosilicato y filtro de acero inoxidable de doble malla.',                              29.50, 10, '600 ml', NULL,     'prensa.svg',       0),
-  (12, 4, 5, 'Cafetera Moka 6 tazas',      'cafetera-moka-6',         'Aluminio de grado alimenticio con válvula de seguridad.',                                       27.00,  8, '6 tazas', NULL,    'moka.svg',         0),
-  (13, 5, 5, 'Molino Manual Muelas Acero', 'molino-manual-muelas',    'Muelas cónicas de acero con 18 niveles de molienda.',                                           45.00,  6, '1 und',  NULL,     'molino.svg',       1),
-  (14, 6, 1, 'Taza Aroma & Código',        'taza-aroma-codigo',       'Taza de cerámica de 350 ml con el logo de la casa.',                                             8.50, 40, '350 ml', NULL,     'taza.svg',         0),
-  (15, 6, 5, 'Balanza con Temporizador',   'balanza-temporizador',    'Precisión de 0,1 g y cronómetro para preparar como barista.',                                   32.00,  9, '1 und',  NULL,     'balanza.svg',      0),
-  (16, 6, 5, 'Filtros de Papel x100',      'filtros-papel-x100',      'Filtros blanqueados sin cloro para goteros cónicos tamaño 02.',                                  5.25, 80, '100 und', NULL,    'filtros.svg',      0);
+  (1,  1, 1, 'Blend de la Casa',           'blend-de-la-casa',        'Mezcla balanceada con notas a chocolate, panela y nuez. Ideal para espresso y cafetera moka.', 12.50, 40, '500 g', 'medio',  'bolsa-medio.jpg',  1),
+  (2,  1, 2, 'Mérida Altura 1.800 m',      'merida-altura-1800',      'Lavado de altura con acidez brillante, notas a mandarina y caramelo.',                         15.90, 25, '340 g', 'claro',  'bolsa-claro.jpg',  1),
+  (3,  1, 4, 'Yirgacheffe Natural',        'yirgacheffe-natural',     'Proceso natural con aromas florales, arándanos y té negro.',                                   19.75, 12, '250 g', 'claro',  'bolsa-claro.jpg',  1),
+  (4,  1, 3, 'Ávila Tostado Oscuro',       'avila-tostado-oscuro',    'Cuerpo intenso y amargor suave con notas a cacao y especias.',                                 11.90, 30, '500 g', 'oscuro', 'bolsa-oscuro.jpg', 0),
+  (5,  2, 1, 'Molido para Greca',          'molido-para-greca',       'Molienda fina pensada para cafetera italiana. Aroma de café de abuela.',                        9.50, 50, '250 g', 'oscuro', 'bolsa-oscuro.jpg', 1),
+  (6,  2, 2, 'Molido Filtro Andino',       'molido-filtro-andino',    'Molienda media para goteo y V60; taza limpia y dulce.',                                         10.75, 35, '250 g', 'medio',  'bolsa-medio.jpg',  0),
+  (7,  2, 3, 'Molido Prensa Francesa',     'molido-prensa-francesa',  'Molienda gruesa para prensa y cold brew, con cuerpo sedoso.',                                   10.25, 20, '250 g', 'medio',  'bolsa-medio.jpg',  0),
+  (8,  3, 1, 'Cápsulas Intenso x10',       'capsulas-intenso-x10',    'Diez cápsulas compostables compatibles con Nespresso®. Intensidad 10.',                          6.90, 60, '10 und', 'oscuro', 'capsulas.jpg',     0),
+  (9,  3, 2, 'Cápsulas Lungo Andino x10',  'capsulas-lungo-andino',   'Diez cápsulas de tueste medio para un lungo suave y aromático.',                                 6.90, 45, '10 und', 'medio',  'capsulas.jpg',     0),
+  (10, 4, 5, 'Gotero V60 Cerámica',        'gotero-v60-ceramica',     'Gotero cónico de cerámica para 1–4 tazas. Retiene mejor la temperatura.',                       24.00, 15, '1 und',  NULL,     'gotero.jpg',       1),
+  (11, 4, 5, 'Prensa Francesa 600 ml',     'prensa-francesa-600',     'Vidrio borosilicato y filtro de acero inoxidable de doble malla.',                              29.50, 10, '600 ml', NULL,     'prensa.jpg',       0),
+  (12, 4, 5, 'Cafetera Moka 6 tazas',      'cafetera-moka-6',         'Aluminio de grado alimenticio con válvula de seguridad.',                                       27.00,  8, '6 tazas', NULL,    'moka.jpg',         0),
+  (13, 5, 5, 'Molino Manual Muelas Acero', 'molino-manual-muelas',    'Muelas cónicas de acero con 18 niveles de molienda.',                                           45.00,  6, '1 und',  NULL,     'molino.jpg',       1),
+  (14, 6, 1, 'Taza Aroma & Código',        'taza-aroma-codigo',       'Taza de cerámica de 350 ml con el logo de la casa.',                                             8.50, 40, '350 ml', NULL,     'taza.jpg',         0),
+  (15, 6, 5, 'Balanza con Temporizador',   'balanza-temporizador',    'Precisión de 0,1 g y cronómetro para preparar como barista.',                                   32.00,  9, '1 und',  NULL,     'balanza.jpg',      0),
+  (16, 6, 5, 'Filtros de Papel x100',      'filtros-papel-x100',      'Filtros blanqueados sin cloro para goteros cónicos tamaño 02.',                                  5.25, 80, '100 und', NULL,    'filtros.jpg',      0);
 
 -- Contraseñas de demostración (bcrypt):
 --   admin@aromaycodigo.com  /  Admin123!

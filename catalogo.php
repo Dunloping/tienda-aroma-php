@@ -60,11 +60,12 @@ require __DIR__ . '/includes/header.php';
             <option value="oscuro">Oscuro</option>
           </select>
 
-          <h4>Precio ($)</h4>
+          <h4>Precio (BsS)</h4>
           <div class="rango-precio">
-            <input class="control" type="number" name="precio_min" min="0" step="0.5" placeholder="Mín.">
-            <input class="control" type="number" name="precio_max" min="0" step="0.5" placeholder="Máx.">
+            <input class="control" type="number" name="precio_min" min="0" step="10" placeholder="Mín.">
+            <input class="control" type="number" name="precio_max" min="0" step="10" placeholder="Máx.">
           </div>
+          <span class="error-campo" id="error-rango-precio"></span>
 
           <input type="hidden" name="q" value="<?= e($busqueda) ?>">
           <button class="btn btn-claro btn-bloque mt-4" type="reset">Limpiar filtros</button>

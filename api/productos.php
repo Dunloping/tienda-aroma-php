@@ -53,15 +53,23 @@ if ($q !== '') {
 }
 
 $precioMin = filter_var($_GET['precio_min'] ?? '', FILTER_VALIDATE_FLOAT);
-if ($precioMin !== false) {
-    $condiciones[] = 'p.precio >= ?';
-    $parametros[] = $precioMin;
+$precioMax = filter_var($_GET['precio_max'] ?? '', FILTER_VALIDATE_FLOAT);
+
+if (($precioMin !== false && $precioMin < 0) || ($precioMax !== false && $precioMax < 0)) {
+    fallar('Los precios del filtro no pueden ser negativos.', 422);
+}
+if ($precioMin !== false && $precioMax !== false && $precioMin > $precioMax) {
+    fallar('El precio mínimo no puede superar al máximo.', 422);
 }
 
-$precioMax = filter_var($_GET['precio_max'] ?? '', FILTER_VALIDATE_FLOAT);
+if ($precioMin !== false) {
+    $condiciones[] = 'p.precio >= ?';
+    $parametros[] = round($precioMin / TASA_BS_USD, 2);
+}
+
 if ($precioMax !== false) {
     $condiciones[] = 'p.precio <= ?';
-    $parametros[] = $precioMax;
+    $parametros[] = round($precioMax / TASA_BS_USD, 2);
 }
 
 $ordenes = [

@@ -32,14 +32,19 @@
 
   function validar() {
     var errores = {};
+    var soloTexto = /[A-Za-zÁÉÍÓÚáéíóúÑñ]/;
     if (!$form.find('[name="metodo_pago"]:checked').length) {
       errores.metodo_pago = 'Seleccione un método de pago.';
     }
     if (usaDireccionNueva()) {
-      if ($.trim($('#direccion').val()).length < 8) { errores.direccion = 'Indique la dirección completa.'; }
-      if ($.trim($('#ciudad').val()).length < 2) { errores.ciudad = 'Indique la ciudad.'; }
-      if ($.trim($('#estado').val()).length < 2) { errores.estado = 'Indique el estado.'; }
+      var dir = $.trim($('#direccion').val());
+      var ciudad = $.trim($('#ciudad').val());
+      var estado = $.trim($('#estado').val());
       var cp = $.trim($('#codigo_postal').val());
+
+      if (dir.length < 8 || !soloTexto.test(dir)) { errores.direccion = 'Indique una dirección completa válida (mín. 8 caracteres).'; }
+      if (ciudad.length < 2 || !soloTexto.test(ciudad)) { errores.ciudad = 'Indique una ciudad válida.'; }
+      if (estado.length < 2 || !soloTexto.test(estado)) { errores.estado = 'Indique un estado válido.'; }
       if (cp && !/^\d{4,6}$/.test(cp)) { errores.codigo_postal = 'Código postal de 4 a 6 dígitos.'; }
     }
     return errores;

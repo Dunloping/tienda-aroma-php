@@ -8,17 +8,17 @@ requiere_admin();
 $categorias = categorias();
 $marcas = marcas();
 $imagenes = [
-    'bolsa-medio.svg'  => 'Bolsa tueste medio',
-    'bolsa-claro.svg'  => 'Bolsa tueste claro',
-    'bolsa-oscuro.svg' => 'Bolsa tueste oscuro',
-    'capsulas.svg'     => 'Cápsulas',
-    'gotero.svg'       => 'Gotero V60',
-    'prensa.svg'       => 'Prensa francesa',
-    'moka.svg'         => 'Cafetera moka',
-    'molino.svg'       => 'Molino manual',
-    'taza.svg'         => 'Taza cerámica',
-    'balanza.svg'      => 'Balanza',
-    'filtros.svg'      => 'Filtros de papel',
+    'bolsa-medio.jpg'  => 'Bolsa tueste medio',
+    'bolsa-claro.jpg'  => 'Bolsa tueste claro',
+    'bolsa-oscuro.jpg' => 'Bolsa tueste oscuro',
+    'capsulas.jpg'     => 'Cápsulas',
+    'gotero.jpg'       => 'Gotero V60',
+    'prensa.jpg'       => 'Prensa francesa',
+    'moka.jpg'         => 'Cafetera moka',
+    'molino.jpg'       => 'Molino manual',
+    'taza.jpg'         => 'Taza cerámica',
+    'balanza.jpg'      => 'Balanza',
+    'filtros.jpg'      => 'Filtros de papel',
 ];
 
 $titulo = 'Administración';
@@ -99,18 +99,19 @@ require __DIR__ . '/../includes/header.php';
 
         <div class="grid grid-3" style="gap:0 var(--esp-3)">
           <div class="campo">
-            <label class="etiqueta" for="prod-precio">Precio ($)</label>
-            <input class="control" id="prod-precio" name="precio" type="number" step="0.01" min="0.1" required>
+            <label class="etiqueta" for="prod-precio">Precio ref. (USD)</label>
+            <input class="control" id="prod-precio" name="precio" type="number" step="0.01" min="0.01" max="10000" required>
             <span class="error-campo" data-error="precio"></span>
           </div>
           <div class="campo">
             <label class="etiqueta" for="prod-stock">Stock</label>
-            <input class="control" id="prod-stock" name="stock" type="number" min="0" required>
+            <input class="control" id="prod-stock" name="stock" type="number" min="0" max="100000" required>
             <span class="error-campo" data-error="stock"></span>
           </div>
           <div class="campo">
             <label class="etiqueta" for="prod-pres">Presentación</label>
-            <input class="control" id="prod-pres" name="presentacion" placeholder="250 g, 1 und…" maxlength="60">
+            <input class="control" id="prod-pres" name="presentacion" placeholder="250 g, 1 und…" required minlength="2" maxlength="60">
+            <span class="error-campo" data-error="presentacion"></span>
           </div>
         </div>
 
@@ -136,7 +137,8 @@ require __DIR__ . '/../includes/header.php';
 
         <div class="campo">
           <label class="etiqueta" for="prod-desc">Descripción</label>
-          <textarea class="control" id="prod-desc" name="descripcion" maxlength="2000"></textarea>
+          <textarea class="control" id="prod-desc" name="descripcion" required minlength="10" maxlength="2000"></textarea>
+          <span class="error-campo" data-error="descripcion"></span>
         </div>
 
         <div class="flex gap-4">

@@ -4,9 +4,17 @@
 (function ($) {
   'use strict';
 
+  var soloLetras = /^[A-Za-zÁÉÍÓÚáéíóúÑñÜü\s'-]{2,60}$/;
+
   var reglas = {
-    nombre: function (v) { return v.length >= 2 || 'El nombre debe tener al menos 2 letras.'; },
-    apellido: function (v) { return v.length >= 2 || 'El apellido debe tener al menos 2 letras.'; },
+    nombre: function (v) {
+      if (v.length < 2) { return 'El nombre debe tener al menos 2 letras.'; }
+      return soloLetras.test(v) || 'El nombre solo debe contener letras.';
+    },
+    apellido: function (v) {
+      if (v.length < 2) { return 'El apellido debe tener al menos 2 letras.'; }
+      return soloLetras.test(v) || 'El apellido solo debe contener letras.';
+    },
     email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || 'Ingrese un correo válido.'; },
     telefono: function (v) { return v === '' || /^[0-9+\-\s()]{7,20}$/.test(v) || 'Teléfono no válido. Ej.: 0414-1234567'; },
     password: function (v, $form) {

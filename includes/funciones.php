@@ -27,10 +27,36 @@ function e(?string $texto): string
     return htmlspecialchars((string) $texto, ENT_QUOTES, 'UTF-8');
 }
 
-/** Formatea un monto en dólares: $1.234,50 */
+/** Convierte un monto base en USD a Bolívares (BsS). */
+function a_bs(float|string $usd): float
+{
+    return round((float) $usd * TASA_BS_USD, 2);
+}
+
+/** Formatea un monto en Bolívares (moneda principal): BsS 656,25 */
+function bs(float|string $usd): string
+{
+    return 'BsS ' . number_format(a_bs($usd), 2, ',', '.');
+}
+
+/** Formatea un monto referencial en dólares: $12,50 */
+function usd(float|string $usd): string
+{
+    return '$' . number_format((float) $usd, 2, ',', '.');
+}
+
+/** Formatea en la moneda principal de la tienda (BsS). */
 function dinero(float|string $monto): string
 {
-    return '$' . number_format((float) $monto, 2, ',', '.');
+    return bs($monto);
+}
+
+/** Renderiza precio principal en BsS junto a su referencia en USD. */
+function precio_con_ref(float|string $montoUsd, bool $enLinea = false): string
+{
+    $claseRef = $enLinea ? 'precio-ref precio-ref-inline' : 'precio-ref';
+    return '<span class="precio">' . e(bs($montoUsd)) . '</span>'
+         . '<span class="' . $claseRef . '">Ref. ' . e(usd($montoUsd)) . '</span>';
 }
 
 /**

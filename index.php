@@ -47,10 +47,10 @@ require __DIR__ . '/includes/header.php';
       <div class="hero-datos">
         <div><strong><?= (int) $resumen['productos'] ?></strong><span>productos</span></div>
         <div><strong><?= (int) $resumen['marcas'] ?></strong><span>tostadores</span></div>
-        <div><strong><?= dinero(ENVIO_GRATIS_DESDE) ?></strong><span>envío gratis desde</span></div>
+        <div><strong><?= dinero(ENVIO_GRATIS_DESDE) ?></strong><span>envío gratis (Ref. <?= usd(ENVIO_GRATIS_DESDE) ?>)</span></div>
       </div>
     </div>
-    <img class="hero-arte" src="<?= e(url('assets/img/productos/bolsa-medio.svg')) ?>" alt="Bolsa de café Aroma & Código">
+    <img class="hero-arte" src="<?= e(url('assets/img/productos/bolsa-medio.jpg')) ?>" alt="Bolsa de café Aroma & Código">
   </div>
 </section>
 
