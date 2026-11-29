@@ -22,20 +22,12 @@ set_exception_handler(function (Throwable $error): void {
 
 function responder(array $datos = [], int $codigo = 200): never
 {
-    http_response_code($codigo);
-    echo json_encode(['ok' => true] + $datos, JSON_UNESCAPED_UNICODE);
-    exit;
+    Aroma\Core\RespuestaJson::ok($datos, $codigo);
 }
 
 function fallar(string $mensaje, int $codigo = 400, array $errores = []): never
 {
-    http_response_code($codigo);
-    $respuesta = ['ok' => false, 'mensaje' => $mensaje];
-    if ($errores) {
-        $respuesta['errores'] = $errores;
-    }
-    echo json_encode($respuesta, JSON_UNESCAPED_UNICODE);
-    exit;
+    Aroma\Core\RespuestaJson::error($mensaje, $codigo, $errores);
 }
 
 /** Acción solicitada (?accion=...) validada contra una lista blanca. */

@@ -3,15 +3,8 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/includes/funciones.php';
 
-$destacados = db()->query(
-    'SELECT p.id, p.nombre, p.slug, p.precio, p.stock, p.imagen, p.presentacion, p.destacado,
-            m.nombre AS marca
-       FROM productos p
-       JOIN marcas m ON m.id = p.marca_id
-      WHERE p.activo = 1 AND p.destacado = 1
-      ORDER BY p.id
-      LIMIT 8'
-)->fetchAll();
+$repoProductos = new Aroma\Models\ProductoRepositorio(db());
+$destacados = $repoProductos->destacados(8);
 
 $iconos = [
     'cafe-en-grano' => '&#127793;',

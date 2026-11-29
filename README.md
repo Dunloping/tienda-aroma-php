@@ -27,6 +27,19 @@ El script completo con datos de ejemplo se encuentra en `database/tienda_aroma.s
 - **Cliente:** `cliente@demo.com` / `Cliente123!`
 - **Administrador:** `admin@aromaycodigo.com` / `Admin123!`
 
+## Arquitectura Orientada a Objetos (Unidad III — Expo 360)
+
+- **Backend OOP (`src/` con autocargador `src/autoload.php`):**
+  - `Aroma\Core\Conexion`: Singleton PDO para MySQL/MariaDB.
+  - `Aroma\Core\Validador`: validación reutilizable de tipos, longitudes, correos, teléfonos, contraseñas y rangos.
+  - `Aroma\Core\RespuestaJson`: respuestas HTTP JSON estandarizadas.
+  - `Aroma\Models\ProductoRepositorio`, `ClienteRepositorio`: encapsulación de consultas PDO preparadas.
+  - `Aroma\Services\TasaBcvService`: consumo del portal oficial del BCV (`https://www.bcv.org.ve/`) con caché de 6 horas.
+- **Frontend OOP (`assets/js/`):**
+  - `TiendaApp` (`app.js`), `CatalogoController` (`catalogo.js`), `AuthController` (`auth.js`) usando clases ES6 + jQuery AJAX.
+- **APIs JSON (`api/`):**
+  - `api/productos.php`, `api/carrito.php`, `api/auth.php`, `api/pedidos.php`, `api/admin.php` y `api/tasa.php` (tasa oficial BCV en tiempo real).
+
 ## Funcionalidades principales
 
 - **Framework CSS propio (`assets/css/aroma.css`):** sistema de tokens (variables CSS), grid responsive, utilidades, botones, tarjetas, formularios, alertas, insignias, tablas, navbar, modales, toasts y skeletons.

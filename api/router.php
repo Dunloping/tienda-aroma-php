@@ -24,6 +24,7 @@ $permitidas = [
     'api/auth.php',
     'api/pedidos.php',
     'api/admin.php',
+    'api/tasa.php',
 ];
 
 if (!in_array($ruta, $permitidas, true)) {

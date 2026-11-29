@@ -11,6 +11,8 @@ require_once __DIR__ . '/../includes/api.php';
 $accion = accion(['login', 'registro']);
 exigir_post();
 
+$repoClientes = new Aroma\Models\ClienteRepositorio(db());
+
 /** Solo se permite volver a páginas propias de la tienda (evita redirecciones abiertas). */
 function destino_seguro(string $volver, array $cliente): string
 {
@@ -25,20 +27,15 @@ if ($accion === 'login') {
     $email = mb_strtolower(campo('email', 120));
     $password = (string) ($_POST['password'] ?? '');
 
-    $errores = [];
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $errores['email'] = 'Ingrese un correo válido.';
-    }
+    $validador = (new Aroma\Core\Validador())->email('email', $email);
     if ($password === '') {
-        $errores['password'] = 'Ingrese su contraseña.';
+        $validador->agregarError('password', 'Ingrese su contraseña.');
     }
-    if ($errores) {
-        fallar('Revise los datos del formulario.', 422, $errores);
+    if ($validador->tieneErrores()) {
+        fallar('Revise los datos del formulario.', 422, $validador->errores());
     }
 
-    $consulta = db()->prepare('SELECT id, nombre, email, password_hash, rol FROM clientes WHERE email = ?');
-    $consulta->execute([$email]);
-    $cliente = $consulta->fetch();
+    $cliente = $repoClientes->buscarPorEmail($email);
 
     if (!$cliente || !password_verify($password, $cliente['password_hash'])) {
         fallar('Correo o contraseña incorrectos.', 422);
@@ -47,9 +44,9 @@ if ($accion === 'login') {
     iniciar_sesion_cliente($cliente);
 
     responder([
-        'mensaje'  => '¡Bienvenido de nuevo, ' . $cliente['nombre'] . '!',
+        'mensaje'   => '¡Bienvenido de nuevo, ' . $cliente['nombre'] . '!',
         'redirigir' => destino_seguro(campo('volver', 40), $cliente),
-        'csrf'     => csrf_token(),
+        'csrf'      => csrf_token(),
     ]);
 }
 
@@ -63,52 +60,35 @@ $datos = [
 $password = (string) ($_POST['password'] ?? '');
 $password2 = (string) ($_POST['password2'] ?? '');
 
-$errores = [];
-if (!preg_match('/^[\p{L}\s\'-]{2,60}$/u', $datos['nombre'])) {
-    $errores['nombre'] = 'El nombre debe tener al menos 2 letras y sin números.';
-}
-if (!preg_match('/^[\p{L}\s\'-]{2,60}$/u', $datos['apellido'])) {
-    $errores['apellido'] = 'El apellido debe tener al menos 2 letras y sin números.';
-}
-if (!filter_var($datos['email'], FILTER_VALIDATE_EMAIL)) {
-    $errores['email'] = 'Ingrese un correo válido.';
-}
-if ($datos['telefono'] !== '' && !preg_match('/^[0-9+\-\s()]{7,20}$/', $datos['telefono'])) {
-    $errores['telefono'] = 'Teléfono no válido. Ej.: 0414-1234567';
-}
-if (strlen($password) < 8 || !preg_match('/[A-Za-z]/', $password) || !preg_match('/\d/', $password)) {
-    $errores['password'] = 'Mínimo 8 caracteres, con letras y números.';
-}
+$validador = (new Aroma\Core\Validador())
+    ->soloLetras('nombre', $datos['nombre'], 2, 60, 'nombre')
+    ->soloLetras('apellido', $datos['apellido'], 2, 60, 'apellido')
+    ->email('email', $datos['email'])
+    ->telefonoOpcional('telefono', $datos['telefono'])
+    ->contrasenaFuerte('password', $password);
+
 if ($password !== $password2) {
-    $errores['password2'] = 'Las contraseñas no coinciden.';
+    $validador->agregarError('password2', 'Las contraseñas no coinciden.');
 }
 
-if (!isset($errores['email'])) {
-    $existe = db()->prepare('SELECT 1 FROM clientes WHERE email = ?');
-    $existe->execute([$datos['email']]);
-    if ($existe->fetchColumn()) {
-        $errores['email'] = 'Ya existe una cuenta con este correo.';
-    }
+if (!isset($validador->errores()['email']) && $repoClientes->existeEmail($datos['email'])) {
+    $validador->agregarError('email', 'Ya existe una cuenta con este correo.');
 }
 
-if ($errores) {
-    fallar('Revise los datos del formulario.', 422, $errores);
+if ($validador->tieneErrores()) {
+    fallar('Revise los datos del formulario.', 422, $validador->errores());
 }
 
-$insertar = db()->prepare(
-    'INSERT INTO clientes (nombre, apellido, email, password_hash, telefono)
-     VALUES (?, ?, ?, ?, ?)'
-);
-$insertar->execute([
+$nuevoId = $repoClientes->registrar(
     $datos['nombre'],
     $datos['apellido'],
     $datos['email'],
-    password_hash($password, PASSWORD_DEFAULT),
-    $datos['telefono'],
-]);
+    $password,
+    $datos['telefono']
+);
 
 $cliente = [
-    'id'     => (int) db()->lastInsertId(),
+    'id'     => $nuevoId,
     'nombre' => $datos['nombre'],
     'email'  => $datos['email'],
     'rol'    => 'cliente',

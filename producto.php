@@ -3,15 +3,8 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/includes/funciones.php';
 
-$consulta = db()->prepare(
-    'SELECT p.*, c.nombre AS categoria, c.slug AS categoria_slug, m.nombre AS marca, m.pais
-       FROM productos p
-       JOIN categorias c ON c.id = p.categoria_id
-       JOIN marcas m     ON m.id = p.marca_id
-      WHERE p.slug = ? AND p.activo = 1'
-);
-$consulta->execute([(string) ($_GET['slug'] ?? '')]);
-$producto = $consulta->fetch();
+$repoProductos = new Aroma\Models\ProductoRepositorio(db());
+$producto = $repoProductos->buscarPorSlug((string) ($_GET['slug'] ?? ''));
 
 if (!$producto) {
     http_response_code(404);
@@ -25,17 +18,7 @@ if (!$producto) {
     exit;
 }
 
-$relacionados = db()->prepare(
-    'SELECT p.id, p.nombre, p.slug, p.precio, p.stock, p.imagen, p.presentacion, p.destacado,
-            m.nombre AS marca
-       FROM productos p
-       JOIN marcas m ON m.id = p.marca_id
-      WHERE p.activo = 1 AND p.categoria_id = ? AND p.id <> ?
-      ORDER BY p.destacado DESC, RAND()
-      LIMIT 4'
-);
-$relacionados->execute([$producto['categoria_id'], $producto['id']]);
-$relacionados = $relacionados->fetchAll();
+$relacionados = $repoProductos->relacionados((int) $producto['categoria_id'], (int) $producto['id'], 4);
 
 $stock = (int) $producto['stock'];
 $maximo = min($stock, CANTIDAD_MAXIMA);

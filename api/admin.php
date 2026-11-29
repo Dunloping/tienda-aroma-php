@@ -137,43 +137,26 @@ if ($accion === 'guardar_producto') {
         $imagen = 'bolsa-medio.jpg';
     }
 
-    $errores = [];
-    if (mb_strlen($nombre) < 3) {
-        $errores['nombre'] = 'El nombre debe tener al menos 3 caracteres.';
+    $repoProductos = new Aroma\Models\ProductoRepositorio(db());
+    $validador = (new Aroma\Core\Validador())
+        ->longitud('nombre', $nombre, 3, 120, 'El nombre debe tener al menos 3 caracteres.')
+        ->longitud('presentacion', $presentacion, 2, 60, 'Indique la presentación (ej.: 250 g).')
+        ->longitud('descripcion', $descripcion, 10, 2000, 'La descripción debe tener al menos 10 caracteres.');
+
+    if ($categoriaId <= 0 || !$repoProductos->existeCategoria($categoriaId)) {
+        $validador->agregarError('categoria_id', 'Seleccione una categoría válida.');
     }
-    if ($categoriaId <= 0) {
-        $errores['categoria_id'] = 'Seleccione una categoría.';
-    } else {
-        $chkCat = db()->prepare('SELECT 1 FROM categorias WHERE id = ?');
-        $chkCat->execute([$categoriaId]);
-        if (!$chkCat->fetchColumn()) {
-            $errores['categoria_id'] = 'Categoría no válida.';
-        }
+    if ($marcaId <= 0 || !$repoProductos->existeMarca($marcaId)) {
+        $validador->agregarError('marca_id', 'Seleccione una marca válida.');
     }
-    if ($marcaId <= 0) {
-        $errores['marca_id'] = 'Seleccione una marca.';
-    } else {
-        $chkMarca = db()->prepare('SELECT 1 FROM marcas WHERE id = ?');
-        $chkMarca->execute([$marcaId]);
-        if (!$chkMarca->fetchColumn()) {
-            $errores['marca_id'] = 'Marca no válida.';
-        }
-    }
-    if ($precio === false || $precio <= 0 || $precio > 10000) {
-        $errores['precio'] = 'Ingrese un precio entre 0.01 y 10000 USD.';
-    }
-    if ($stock === false || $stock < 0 || $stock > 100000) {
-        $errores['stock'] = 'El stock debe estar entre 0 y 100000.';
-    }
-    if (mb_strlen($presentacion) < 2) {
-        $errores['presentacion'] = 'Indique la presentación (ej.: 250 g).';
-    }
-    if (mb_strlen($descripcion) < 10) {
-        $errores['descripcion'] = 'La descripción debe tener al menos 10 caracteres.';
-    }
+
+    $precio = $validador->rangoDecimal('precio', $_POST['precio'] ?? '', 0.01, 10000, 'Ingrese un precio entre 0.01 y 10000 USD.');
+    $stock  = $validador->rangoEntero('stock', $_POST['stock'] ?? '', 0, 100000, 'El stock debe estar entre 0 y 100000.');
+
     if (!in_array($tueste, ['', 'claro', 'medio', 'oscuro'], true)) {
-        $errores['tueste'] = 'Tueste no válido.';
+        $validador->agregarError('tueste', 'Tueste no válido.');
     }
+    $errores = $validador->errores();
     if ($errores) {
         fallar('Revise los campos del producto.', 422, $errores);
     }
